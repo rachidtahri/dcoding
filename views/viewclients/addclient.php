@@ -1,3 +1,3 @@
 <?php
 
-echo "<br><h1> Add Client.php</h1><hr>";
+echo "<br><h1> Add Client.php  dyal viewclient</h1><hr>";

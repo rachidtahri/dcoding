@@ -1,3 +1,3 @@
 <?php
 
-echo "<br><h1> delete client.php</h1><hr>";
+echo "<br><h1> delete client.php dyal viewclient</h1><hr>";

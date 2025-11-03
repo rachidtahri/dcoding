@@ -1,26 +1,31 @@
 <?php
 
 class db {
-    private $host = "localhost";
-    private $db_name = "steibnosehli";
-    private $username = "root";
-    private $password = "";
-    private $conn;
+    private static $host = "localhost";
+    private static $db_name = "steibnosehli";
+    private static $username = "root";
+    private static $password = "";
+    private static $conn = null;
 
-    public function getConnection(): PDO{
-        $this->conn = null;
+    public static function getConnection(): ?PDO {
+        if (self::$conn instanceof PDO) {
+            return self::$conn;
+        }
+
         try {
-            $this->conn = new PDO(
-                "mysql:host=" . $this->host . ";dbname=" . $this->db_name,
-                $this->username,
-                $this->password,
+            self::$conn = new PDO(
+                "mysql:host=" . self::$host . ";dbname=" . self::$db_name,
+                self::$username,
+                self::$password,
                 array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION)
             );
-            $this->conn->exec("set names utf8");
+            self::$conn->exec("set names utf8");
         } catch(PDOException $exception) {
             echo "Erreur de connexion: " . $exception->getMessage();
+            return null;
         }
-        return $this->conn;
+
+        return self::$conn;
     }
 }
 ?>
